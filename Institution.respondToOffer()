@@ -1,0 +1,35 @@
+PROCEDURE respondToOffer(offerID, response, reason)
+
+    offer <- FIND offer WHERE
+             offerID = offerID AND
+             institutionID = currentInstitutionID
+
+    IF offer does not exist OR offer.status != "Pending" THEN
+        DISPLAY "This offer is no longer available"
+        RETURN FALSE
+    END IF
+
+    IF response = "Accept" THEN
+        CALL offer.accept()
+        DISPLAY "Food reserved successfully"
+        RETURN TRUE
+
+    ELSE IF response = "Decline" THEN
+
+        IF reason is empty THEN
+            DISPLAY "Please provide a reason for declining"
+            RETURN FALSE
+        END IF
+
+        CALL offer.decline(reason)
+        DISPLAY "Offer declined successfully"
+        RETURN TRUE
+
+    ELSE
+        DISPLAY "Invalid response"
+        RETURN FALSE
+
+    END IF
+
+END PROCEDURE
+```
