@@ -1,3 +1,6 @@
+### Restaurant.createListing()
+
+```text
 1.  START
 2.  INPUT listingData
 3.  SET listing = NEW SurplusListing(listingData)
@@ -13,6 +16,7 @@
 13. ENDIF
 14. SET listing.status = "Posted"
 15. SAVE listing
-16. CALL MatchingEngine.matchListing(listing)
+16. CALL MatchingEngine.matchListing(listing)    // opens Smart matching (R3)
 17. RETURN listing
 18. END
+```
